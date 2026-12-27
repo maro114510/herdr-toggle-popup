@@ -1,12 +1,12 @@
 # Auto-merges Dependabot patch and minor updates once every check has passed.
 #
-# The behavior lives in the reusable workflow this job calls, so every repository
-# shares one implementation. This file holds only the trigger, the permissions,
-# and the merge method.
+# The behavior lives in the reusable workflow this job calls at a pinned
+# release. It runs the script from that pinned commit and never checks out
+# pull request code.
 name: dependabot-auto-merge
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -22,6 +22,6 @@ concurrency:
 jobs:
   automerge:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
-    uses: maro114510/dotfiles/.github/workflows/reusable-dependabot-auto-merge.yml@main
+    uses: maro114510/dependabot-auto-merge/.github/workflows/auto-merge.yml@849300b1f0e2d45c549bc87b2a2fae73e16b43cb0899517d177ce84aa2648e76 # v1.0.0
     with:
       merge-method: squash
